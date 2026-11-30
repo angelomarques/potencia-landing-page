@@ -25,7 +25,7 @@ test.describe("Unlisted downloads page", () => {
       name: "Baixar app Android (APK)",
     });
     await expect(downloadLink).toHaveAttribute("href", POTENCIA_DASHBOARD_APK_PATH);
-    await expect(page.getByText("30,6 MB")).toBeVisible();
+    await expect(page.getByText("30.6 MB")).toBeVisible();
 
     const robots = page.locator('meta[name="robots"]');
     await expect(robots).toHaveAttribute("content", /noindex/);

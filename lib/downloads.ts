@@ -13,7 +13,7 @@ export type AppDownload = {
 export const POTENCIA_DASHBOARD_APK_PATH = "/downloads/potencia-dashboard.apk";
 
 export const POTENCIA_DASHBOARD_APK_URL =
-  "https://pub-REPLACE.r2.dev/potencia-dashboard/potencia-dashboard.apk";
+  "https://pub-26586a5abfd04c41acdf4d8edec27840.r2.dev/potencia-dashboard/potencia-dashboard.apk";
 
 export const downloadsPageCopy = {
   title: "Downloads",
@@ -31,7 +31,7 @@ export const appDownloads: readonly AppDownload[] = [
     description:
       "Aplicativo Android do painel Potencia Dashboard para instalação direta no celular.",
     version: "1.0.0",
-    fileSize: "30,6 MB",
+    fileSize: "30.6 MB",
     url: POTENCIA_DASHBOARD_APK_PATH,
     platform: "android",
   },
