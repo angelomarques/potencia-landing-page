@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
+import { FORCED_LOCALE_HEADER } from "@/lib/regional/forced-locale";
 import { resolveCountryCode } from "@/lib/regional/resolve-country";
 import { resolveVisitorPresentation } from "@/lib/regional/visitor-presentation";
 
@@ -31,7 +32,9 @@ export default async function RootLayout({
 }>) {
   const headerList = await headers();
   const countryCode = resolveCountryCode(headerList);
-  const { locale } = resolveVisitorPresentation(countryCode);
+  const { locale: visitorLocale } = resolveVisitorPresentation(countryCode);
+  const locale =
+    headerList.get(FORCED_LOCALE_HEADER) === "pt-BR" ? "pt-BR" : visitorLocale;
 
   return (
     <html lang={locale} className={inter.variable}>
