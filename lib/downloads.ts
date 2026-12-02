@@ -92,7 +92,7 @@ export const FALLBACK_DOWNLOADS: readonly AppDownload[] = [
     version: "1.0.1",
     fileName: "potencia-dashboard.apk",
     sizeBytes: 32_176_031,
-    sizeLabel: "32.2 MB",
+    sizeLabel: "30.7 MB",
     contentType: "application/vnd.android.package-archive",
     url: POTENCIA_DASHBOARD_APK_URL,
     sha256: null,

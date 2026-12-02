@@ -159,7 +159,7 @@ test.describe("Unlisted downloads page", () => {
       page.getByRole("heading", { level: 2, name: "Potencia" })
     ).toBeVisible();
     await expect(page.getByText("1.0.1")).toBeVisible();
-    await expect(page.getByText("32.2 MB")).toBeVisible();
+    await expect(page.getByText("30.7 MB")).toBeVisible();
     await expect(page.getByText("Android", { exact: true })).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Baixar app Android (APK)" })
