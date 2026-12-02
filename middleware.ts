@@ -1,10 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import {
-  POTENCIA_DASHBOARD_APK_PATH,
-  POTENCIA_DASHBOARD_APK_URL,
-} from "@/lib/downloads";
-import {
   DOWNLOADS_PATH,
   FORCED_LOCALE_HEADER,
 } from "@/lib/regional/forced-locale";
@@ -14,12 +10,6 @@ import {
 } from "@/lib/regional/resolve-country";
 
 export function middleware(request: NextRequest) {
-  if (request.nextUrl.pathname === POTENCIA_DASHBOARD_APK_PATH) {
-    const redirect = NextResponse.redirect(POTENCIA_DASHBOARD_APK_URL, 307);
-    redirect.headers.set("X-Robots-Tag", "noindex");
-    return redirect;
-  }
-
   const fromQuery = request.nextUrl.searchParams.get(TEST_COUNTRY_QUERY);
   const forcePortuguese = request.nextUrl.pathname === DOWNLOADS_PATH;
   const requestHeaders = new Headers(request.headers);
