@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DownloadsPageView } from "@/components/downloads/downloads-page-view";
-import { downloadsPageCopy } from "@/lib/downloads";
+import { downloadsPageCopy, fetchDownloads } from "@/lib/downloads";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: `${downloadsPageCopy.title} | Potencia`,
@@ -11,7 +13,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DownloadsPage() {
+export default async function DownloadsPage() {
   const year = new Date().getFullYear();
-  return <DownloadsPageView year={year} />;
+  const { downloads } = await fetchDownloads();
+  return <DownloadsPageView year={year} downloads={downloads} />;
 }

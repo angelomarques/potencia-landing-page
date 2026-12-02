@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Download, Smartphone } from "lucide-react";
+import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -11,30 +11,20 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  appDownloads,
   downloadActionLabel,
-  downloadFileName,
   downloadsPageCopy,
+  formatDownloadUpdatedAt,
+  platformIcon,
   platformLabel,
-  type DownloadPlatform,
+  type AppDownload,
 } from "@/lib/downloads";
 
 type DownloadsPageViewProps = {
   year: number;
+  downloads: readonly AppDownload[];
 };
 
-function PlatformIcon({ platform }: { platform: DownloadPlatform }) {
-  switch (platform) {
-    case "android":
-      return <Smartphone className="size-5" aria-hidden="true" />;
-    default: {
-      const exhaustive: never = platform;
-      return exhaustive;
-    }
-  }
-}
-
-export function DownloadsPageView({ year }: DownloadsPageViewProps) {
+export function DownloadsPageView({ year, downloads }: DownloadsPageViewProps) {
   return (
     <div lang="pt-BR" className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
@@ -61,50 +51,83 @@ export function DownloadsPageView({ year }: DownloadsPageViewProps) {
             <p className="mt-4 text-lg text-muted-foreground">
               {downloadsPageCopy.description}
             </p>
-            <ul className="mt-10 grid gap-6">
-              {appDownloads.map((item) => (
-                <li key={item.id}>
-                  <Card>
-                    <CardHeader>
-                      <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary mb-2">
-                        <PlatformIcon platform={item.platform} />
-                      </div>
-                      <CardTitle>
-                        <h2>{item.name}</h2>
-                      </CardTitle>
-                      <CardDescription>{item.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
-                        <dt className="text-muted-foreground">
-                          {downloadsPageCopy.versionLabel}
-                        </dt>
-                        <dd>{item.version}</dd>
-                        <dt className="text-muted-foreground">
-                          {downloadsPageCopy.fileSizeLabel}
-                        </dt>
-                        <dd>{item.fileSize}</dd>
-                        <dt className="text-muted-foreground">
-                          {downloadsPageCopy.platformLabel}
-                        </dt>
-                        <dd>{platformLabel(item.platform)}</dd>
-                      </dl>
-                    </CardContent>
-                    <CardFooter>
-                      <Button asChild size="lg">
-                        <a
-                          href={item.url}
-                          download={downloadFileName(item.url)}
-                        >
-                          <Download className="mr-2 size-4" />
-                          {downloadActionLabel(item.platform)}
-                        </a>
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                </li>
-              ))}
-            </ul>
+            {downloads.length === 0 ? (
+              <Card className="mt-10">
+                <CardContent className="py-10 text-center text-muted-foreground">
+                  {downloadsPageCopy.emptyState}
+                </CardContent>
+              </Card>
+            ) : (
+              <ul className="mt-10 grid gap-6">
+                {downloads.map((item) => {
+                  const Icon = platformIcon(item.platform);
+                  const sha256 = item.sha256?.trim();
+                  return (
+                    <li key={item.slug}>
+                      <Card>
+                        <CardHeader>
+                          <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary mb-2">
+                            <Icon className="size-5" aria-hidden="true" />
+                          </div>
+                          <CardTitle>
+                            <h2>{item.title}</h2>
+                          </CardTitle>
+                          <CardDescription>{item.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                          <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
+                            <dt className="text-muted-foreground">
+                              {downloadsPageCopy.versionLabel}
+                            </dt>
+                            <dd>{item.version}</dd>
+                            <dt className="text-muted-foreground">
+                              {downloadsPageCopy.fileSizeLabel}
+                            </dt>
+                            <dd>{item.sizeLabel}</dd>
+                            <dt className="text-muted-foreground">
+                              {downloadsPageCopy.platformLabel}
+                            </dt>
+                            <dd className="inline-flex items-center gap-1.5">
+                              <Icon
+                                className="size-4 text-muted-foreground"
+                                aria-hidden="true"
+                              />
+                              <span>{platformLabel(item.platform)}</span>
+                            </dd>
+                          </dl>
+                          <p className="mt-4 text-xs text-muted-foreground">
+                            {downloadsPageCopy.updatedAtLabel(
+                              formatDownloadUpdatedAt(item.updatedAt)
+                            )}
+                          </p>
+                          {sha256 ? (
+                            <details className="mt-3 text-xs text-muted-foreground">
+                              <summary className="cursor-pointer select-none hover:text-foreground">
+                                {downloadsPageCopy.sha256Label}
+                              </summary>
+                              <code className="mt-1.5 block break-all rounded bg-muted px-2 py-1.5 font-mono text-[11px] text-foreground">
+                                {sha256}
+                              </code>
+                            </details>
+                          ) : null}
+                        </CardContent>
+                        <CardFooter>
+                          <Button asChild size="lg">
+                            <a
+                              href={`/downloads/${item.slug}`}
+                              download={item.fileName}
+                            >
+                              <Download className="mr-2 size-4" />
+                              {downloadActionLabel(item.platform)}
+                            </a>
+                          </Button>
+                        </CardFooter>
+                      </Card>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
         </section>
       </main>
